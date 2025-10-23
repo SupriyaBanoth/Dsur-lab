@@ -1,0 +1,109 @@
+1) Employee dataset & Logistic Regression
+
+emp <- data.frame(Salary=c(5000,6000,4000,7000), Experience=c(2,3,1,4), Promotion=c(0,1,0,1))
+model <- glm(Promotion~Salary+Experience, data=emp, family="binomial")
+predict(model, newdata=data.frame(Salary=5500, Experience=2), type="response")
+
+
+2) Matrix & KMeans Clustering
+
+mat <- matrix(1:9, nrow=3)
+kmeans(mat, centers=2)
+
+
+3) 10x10 Matrix & Hierarchical Clustering
+
+mat <- matrix(rnorm(100), 10)
+hc <- hclust(dist(mat))
+plot(hc)
+
+
+4) student.csv, Linear Regression & Plot
+
+write.csv(data.frame(Hours=1:10, Score=c(2,4,5,4,5,6,7,8,9,10)),"student.csv", row.names=F)
+stu <- read.csv("student.csv")
+model <- lm(Score~Hours, data=stu)
+plot(stu$Hours, stu$Score); abline(model)
+
+
+5) Height & Weight Relationship
+
+height <- c(150,160,170,180); weight <- c(50,60,65,70)
+model <- lm(weight~height); predict(model, newdata=data.frame(height=175))
+plot(height, weight); abline(model)
+
+
+6) 4x4 Matrix & Distances
+
+mat <- matrix(1:16,4)
+dist(mat, method="euclidean")
+dist(mat, method="manhattan")
+dist(mat, method="minkowski", p=3)
+
+
+7) Correlation Matrix & Plot
+
+df <- mtcars
+cor(df)
+pairs(df)  # simple visualization
+
+
+8) Linear Regression on Height & Weight
+
+height <- c(150,160,170); weight <- c(50,60,65)
+model <- lm(weight~height); predict(model, newdata=data.frame(height=165))
+plot(height, weight); abline(model)
+
+
+9) Logistic Regression Admission
+
+data <- data.frame(GRE=c(800,700), GPA=c(3.5,3.0), Rank=c(1,2), Admit=c(1,0))
+model <- glm(Admit~GRE+GPA+Rank, data=data, family="binomial")
+summary(model)  # check fit
+
+
+10) Distance between Honda Civic & Camaro Z28 (mtcars)
+
+data <- mtcars[c("honda.civic","camaro.z28"),]
+dist(data, method="euclidean")
+dist(data, method="manhattan")
+dist(data, method="minkowski", p=3)
+
+
+11) Correlation Plot on Iris Dataset
+
+cor(iris[1:4])
+pairs(iris[1:4], col=iris$Species)
+
+
+12) Decision Tree Model & Overfitting
+
+library(rpart); model <- rpart(Species~., data=iris)
+plot(model); text(model)
+# overfitting occurs if tree is too deep (fits training too perfectly)
+
+
+13) Student.csv Regression Example
+
+stu <- data.frame(Hours=1:10, Score=c(2,4,5,4,5,6,7,8,9,10))
+model <- lm(Score~Hours, data=stu)
+plot(stu$Hours, stu$Score); abline(model)
+
+
+14) Concept of filter()
+
+library(dplyr)
+df <- data.frame(x=1:5,y=c(2,3,2,4,5))
+filter(df, y>3)  # selects rows meeting condition
+
+
+15) 4x4 Matrix & KMeans Clustering
+
+mat <- matrix(1:16,4)
+kmeans(mat, centers=2)
+
+
+16) Various Visualizations
+
+x <- 1:10; y <- x^2
+plot(x,y); hist(x); pie(c(2,3,5)); stripchart(x); boxplot(x)
